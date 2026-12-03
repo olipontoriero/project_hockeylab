@@ -4438,20 +4438,20 @@ a.boton-secciones {
     margin: 70px 6%;
 }
 
-.portfolio-page .galeria {
-    background: #171bb5;
-    padding: 18px;
-    border-radius: 8px;
+.section-principal .galeria {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(3, 15.625rem);
+    grid-template-areas:
+        "pic1 pic1 pic1 pic1"
+        "pic2 pic3 pic3 pic3"
+        "pic2 pic4 pic5 pic6";
 }
 
-.portfolio-page .galeria img {
+.section-principal .galeria img {
     width: 100%;
-    height: 250px;
+    height: 100%;
     object-fit: cover;
-    border-radius: 5px;
 }
 
 /* FOOTER */
@@ -4511,6 +4511,166 @@ a.boton-secciones {
     .portfolio-footer {
         flex-direction: column;
         gap: 12px;
+    }
+}
+
+/* ===== PORTFOLIO: AGREGAR AL FINAL DE stylesheet2.css ===== */
+
+/* Menú del header */
+.portfolio-nav {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+/* Foto */
+.foto-olivia {
+    background: #c6ff20;
+    padding: 10px;
+    overflow: hidden;
+}
+
+.foto-olivia img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 6px;
+    display: block;
+}
+
+/* Motivaciones y proyecciones en dos columnas */
+.sobre-olivia {
+    max-width: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+}
+
+/* Trabajos en otras materias */
+.trabajos {
+    margin: 70px 6%;
+}
+
+.trabajos h2 {
+    color: #171bb5;
+    font-family: 'League Spartan', sans-serif;
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.trabajos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.trabajo {
+    background: #f3f4fa;
+    border-radius: 8px;
+    border-top: 6px solid #171bb5;
+    padding: 28px;
+}
+
+.trabajo-materia {
+    color: #171bb5;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.trabajo h3 {
+    font-family: 'League Spartan', sans-serif;
+    color: #171bb5;
+    font-size: 26px;
+    margin: 10px 0;
+}
+
+.trabajo p:not(.trabajo-materia) {
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.trabajo a {
+    display: inline-block;
+    margin-top: 12px;
+    color: #171bb5;
+    font-weight: bold;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+/* Galería: modelo grid de clase (pic1 a pic6) con epígrafes */
+.portfolio-page .galeria {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(3, 15.625rem);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.portfolio-page .galeria figure {
+    margin: 0;
+    position: relative;
+    overflow: hidden;
+    border-radius: 5px;
+}
+
+.portfolio-page .galeria img {
+    height: 100%;
+}
+
+.portfolio-page .galeria figcaption {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    background: #c6ff20;
+    color: #171bb5;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 6px 10px;
+    border-radius: 20px;
+}
+
+/* Footer */
+.footer-links {
+    display: flex;
+    gap: 20px;
+}
+
+/* Celular */
+@media (max-width: 700px) {
+
+    .portfolio-header {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .portfolio-nav {
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .sobre-olivia,
+    .trabajos-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .portfolio-page .galeria {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(4, 10rem);
+        grid-template-areas:
+        "pic1 pic1"
+        "pic2 pic3"
+        "pic2 pic4"
+        "pic5 pic6";
+    }
+
+    .portfolio-page .galeria figcaption {
+        font-size: 9px;
+        padding: 4px 8px;
+        left: 6px;
+        bottom: 6px;
     }
 }
 
